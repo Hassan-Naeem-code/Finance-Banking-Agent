@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Playwright
+playwright-report/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+
+# Logs and screenshots
+*.png
+*.log
+
+# Misc
+*.swp
+*.bak

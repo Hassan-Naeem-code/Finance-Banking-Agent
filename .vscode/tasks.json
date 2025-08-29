@@ -1,0 +1,17 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Finance Automation",
+			"type": "shell",
+			"command": "/Users/muhammadhassannaeem/Desktop/FinanceBankingAutomation/.venv/bin/python",
+			"args": [
+				"main.py"
+			],
+			"problemMatcher": [
+				"$python"
+			],
+			"group": "build"
+		}
+	]
+}
