@@ -1,6 +1,16 @@
 
+
+# Requirements:
+#   pip install playwright
+#   python -m playwright install
+#
+# Usage:
+#   python main.py
+
 import asyncio
-from playwright.async_api import async_playwright
+import sys
+import subprocess
+from playwright.async_api import async_playwright, Error as PlaywrightError
 
 DASHBOARD_URL = "https://your-broker-dashboard.com"  # Replace with actual URL
 COMPLIANCE_URL = "https://your-compliance-portal.com"  # Replace with actual URL
@@ -33,13 +43,22 @@ async def check_compliance(page):
     await page.screenshot(path="compliance_check.png")
 
 async def main():
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True)
-        page = await browser.new_page()
-        await login_dashboard(page)
-        await monitor_and_trade(page)
-        await check_compliance(page)
-        await browser.close()
+    try:
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(headless=True)
+            page = await browser.new_page()
+            await login_dashboard(page)
+            await monitor_and_trade(page)
+            await check_compliance(page)
+            await browser.close()
+    except PlaywrightError as e:
+        print(f"Playwright error: {e}\nAttempting to install browsers...")
+        subprocess.run([sys.executable, "-m", "playwright", "install"], check=True)
+        print("Browsers installed. Please re-run the script.")
+        sys.exit(1)
+    except Exception as e:
+        print(f"Unexpected error: {e}")
+        sys.exit(1)
 
 if __name__ == "__main__":
     asyncio.run(main())
